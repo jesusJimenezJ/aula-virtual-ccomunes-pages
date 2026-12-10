@@ -1,0 +1,580 @@
+@import 'frappe-ui/style.css';
+@import './styles/blockEditor.css';
+
+/* =========================================================
+   CONFIGURACIÓN GLOBAL
+========================================================= */
+
+html {
+	background-color: var(--surface-base);
+	color-scheme: light;
+}
+
+html[data-theme='dark'] {
+	color-scheme: dark;
+	background-color: var(--surface-base);
+}
+
+svg.lucide {
+	stroke-width: 1.5;
+}
+
+:root {
+        --header-frame-h: 3rem;
+
+        /* Identidad visual CComunes */
+        --ccomunes-background: #F8FBFF;
+        --ccomunes-sidebar: var(--surface-base);
+        --ccomunes-primary: var(--ink-blue-5);
+        --ccomunes-secondary: #F8FBFF;
+        --ccomunes-border: var(--outline-gray-2);
+        --ccomunes-text: var(--ink-blue-9);
+        --ccomunes-muted: var(--ink-gray-6);
+}
+
+/* =========================================================
+   IDENTIDAD VISUAL DEL PORTAL
+========================================================= */
+
+.lms-app {
+        --lms-forest: var(--ink-blue-9);
+        --lms-teal: var(--ink-blue-5);
+        --lms-teal-soft: #F1F7FF;
+        --lms-sand: #F8FBFF;
+        --lms-coral: var(--ink-cyan-5);
+        --lms-ink: var(--ink-blue-9);
+        --lms-canvas: #F8FBFF;
+
+        color: var(--lms-ink);
+}
+
+.lms-app main#main-content {
+	background: var(--lms-canvas);
+	color: var(--lms-ink);
+}
+
+.lms-app .header-frame {
+	background: color-mix(in srgb, var(--surface-base) 96%, transparent);
+	border-color: var(--outline-gray-2);
+	backdrop-filter: blur(12px);
+}
+
+/* =========================================================
+   CABECERA
+========================================================= */
+
+.header-frame {
+	@apply flex shrink-0 items-center border-b border-outline-gray-1 bg-surface-base px-5;
+	min-height: var(--header-frame-h);
+}
+
+main#scrollContainer,
+main#main-content {
+	scroll-padding-block-start: var(--header-frame-h);
+}
+
+/* =========================================================
+   RADIO BUTTON EN MODO OSCURO
+========================================================= */
+
+[data-theme='dark'] [type='radio']:checked {
+	background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%23FFFFFF' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+
+/* =========================================================
+   BARRA LATERAL
+========================================================= */
+
+[data-theme='dark'] {
+	color-scheme: dark;
+	--surface-sidebar: var(--surface-gray-1);
+}
+
+/* =========================================================
+   BOTÓN DE TEMA CLARO / OSCURO
+========================================================= */
+
+.theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	min-height: 2.25rem;
+	padding: 0.4rem 0.7rem;
+	border: 1px solid var(--outline-gray-2);
+	border-radius: 0.6rem;
+	background: var(--surface-base);
+	color: var(--ink-blue-9);
+	font-size: 0.875rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease,
+		color 150ms ease;
+}
+
+.theme-toggle:hover {
+	background: var(--surface-blue-2);
+	border-color: var(--surface-blue-2);
+}
+
+.theme-toggle:focus-visible {
+	outline: 2px solid var(--ink-blue-5);
+	outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+	font-size: 1.15rem;
+	line-height: 1;
+}
+
+@media (max-width: 640px) {
+	.theme-toggle {
+		width: 2.5rem;
+		padding: 0.4rem;
+	}
+
+	.theme-toggle-label {
+		display: none;
+	}
+}
+
+/* =========================================================
+   MODO OSCURO
+========================================================= */
+
+[data-theme='dark'] .lms-app {
+	--lms-canvas: var(--ink-gray-9);
+	--lms-ink: var(--surface-gray-2);
+	--lms-teal-soft: var(--ink-gray-8);
+	--lms-sand: var(--ink-gray-8);
+
+	color: var(--lms-ink);
+}
+
+[data-theme='dark'] .lms-app main#main-content {
+	background: var(--lms-canvas);
+	color: var(--lms-ink);
+}
+
+[data-theme='dark'] .lms-app .header-frame {
+	background: color-mix(in srgb, var(--ink-gray-9) 97%, transparent);
+	border-color: var(--ink-gray-8);
+	color: var(--surface-gray-2);
+}
+
+[data-theme='dark'] .theme-toggle {
+	border-color: var(--ink-gray-8);
+	background: var(--ink-gray-8);
+	color: var(--surface-gray-1);
+}
+
+[data-theme='dark'] .theme-toggle:hover {
+	background: var(--ink-gray-7);
+}
+
+[data-theme='dark'] .theme-toggle:focus-visible {
+	outline-color: var(--ink-blue-7);
+}
+
+/* =========================================================
+   TARJETAS Y SUPERFICIES EN MODO OSCURO
+========================================================= */
+
+[data-theme='dark'] .lms-app .bg-white,
+[data-theme='dark'] .lms-app .bg-surface-white,
+[data-theme='dark'] .lms-app .bg-surface-base {
+	background-color: var(--ink-gray-9) !important;
+	color: var(--surface-gray-2);
+}
+
+/* Títulos y textos dentro de tarjetas */
+
+[data-theme='dark'] .lms-app .bg-white h1,
+[data-theme='dark'] .lms-app .bg-white h2,
+[data-theme='dark'] .lms-app .bg-white h3,
+[data-theme='dark'] .lms-app .bg-white p,
+[data-theme='dark'] .lms-app .bg-white span,
+[data-theme='dark'] .lms-app .bg-white label,
+[data-theme='dark'] .lms-app .bg-surface-white h1,
+[data-theme='dark'] .lms-app .bg-surface-white h2,
+[data-theme='dark'] .lms-app .bg-surface-white h3,
+[data-theme='dark'] .lms-app .bg-surface-white p,
+[data-theme='dark'] .lms-app .bg-surface-white span,
+[data-theme='dark'] .lms-app .bg-surface-white label {
+	color: var(--surface-gray-2);
+}
+
+/* Textos secundarios */
+
+[data-theme='dark'] .lms-app .bg-white .text-ink-gray-4,
+[data-theme='dark'] .lms-app .bg-white .text-ink-gray-5,
+[data-theme='dark'] .lms-app .bg-white .text-ink-gray-6,
+[data-theme='dark'] .lms-app .bg-white .text-ink-gray-7,
+[data-theme='dark'] .lms-app .bg-surface-white .text-ink-gray-4,
+[data-theme='dark'] .lms-app .bg-surface-white .text-ink-gray-5,
+[data-theme='dark'] .lms-app .bg-surface-white .text-ink-gray-6,
+[data-theme='dark'] .lms-app .bg-surface-white .text-ink-gray-7 {
+	color: var(--outline-gray-3) !important;
+}
+
+/* Enlaces */
+
+[data-theme='dark'] .lms-app .bg-white a,
+[data-theme='dark'] .lms-app .bg-surface-white a {
+	color: var(--ink-blue-7);
+}
+
+[data-theme='dark'] .lms-app .bg-white a:hover,
+[data-theme='dark'] .lms-app .bg-surface-white a:hover {
+	color: var(--ink-blue-9);
+}
+
+/* Bordes */
+
+[data-theme='dark'] .lms-app .bg-white,
+[data-theme='dark'] .lms-app .bg-surface-white {
+	border-color: var(--ink-gray-8);
+}
+
+/* =========================================================
+   POPOVERS Y MENÚS
+========================================================= */
+
+[data-slot='content-body'] [data-slot='footer']:has(> [data-popover-footer-sticky]) {
+	position: sticky;
+	bottom: -0.25rem;
+	z-index: 1;
+}
+
+.menu-content[data-slot='content'] {
+	max-height: var(--reka-popper-available-height);
+	overflow-y: auto;
+}
+
+@media (max-width: 639.98px) {
+	[data-slot='content-body'] {
+		max-width: calc(100vw - 2rem);
+	}
+}
+
+/* =========================================================
+   CONTENIDO ENRIQUECIDO
+========================================================= */
+
+.prose {
+	--tw-prose-bullets: var(--ink-gray-4);
+}
+
+/* Contraste de contenido en modo oscuro */
+
+[data-theme='dark'] .lms-app .prose {
+	--tw-prose-bullets: var(--ink-gray-5);
+	--tw-prose-body: var(--outline-gray-3);
+	--tw-prose-headings: var(--surface-gray-2);
+	--tw-prose-links: var(--ink-blue-7);
+	--tw-prose-bold: var(--surface-gray-2);
+	--tw-prose-counters: var(--ink-gray-5);
+	--tw-prose-hr: var(--ink-gray-8);
+	--tw-prose-quote-borders: var(--ink-gray-8);
+	--tw-prose-captions: var(--outline-gray-3);
+}
+
+/* =========================================================
+   DETALLE DEL CURSO EN MODO OSCURO
+========================================================= */
+
+html[data-theme='dark'] .lms-app main#main-content h1,
+html[data-theme='dark'] .lms-app main#main-content h2,
+html[data-theme='dark'] .lms-app main#main-content h3,
+html[data-theme='dark'] .lms-app main#main-content h4,
+html[data-theme='dark'] .lms-app main#main-content p,
+html[data-theme='dark'] .lms-app main#main-content li,
+html[data-theme='dark'] .lms-app main#main-content label,
+html[data-theme='dark'] .lms-app main#main-content dt,
+html[data-theme='dark'] .lms-app main#main-content dd,
+html[data-theme='dark'] .lms-app main#main-content strong {
+	color: var(--surface-gray-2);
+}
+
+/* Fondos de tarjetas y secciones */
+
+html[data-theme='dark'] .lms-app main#main-content .bg-white,
+html[data-theme='dark'] .lms-app main#main-content .bg-surface-white,
+html[data-theme='dark'] .lms-app main#main-content .bg-surface-base {
+	background-color: var(--ink-gray-9) !important;
+	border-color: var(--ink-gray-8);
+}
+
+/* Texto secundario */
+
+html[data-theme='dark'] .lms-app main#main-content .text-ink-gray-4,
+html[data-theme='dark'] .lms-app main#main-content .text-ink-gray-5,
+html[data-theme='dark'] .lms-app main#main-content .text-ink-gray-6,
+html[data-theme='dark'] .lms-app main#main-content .text-ink-gray-7 {
+	color: var(--outline-gray-3) !important;
+}
+
+/* Contenido enriquecido de las descripciones */
+
+html[data-theme='dark'] .lms-app main#main-content .prose {
+	color: var(--outline-gray-3);
+
+	--tw-prose-body: var(--outline-gray-3);
+	--tw-prose-headings: var(--surface-gray-2);
+	--tw-prose-bold: var(--surface-gray-2);
+	--tw-prose-links: var(--ink-blue-7);
+}
+/* ===== Grises -> azules (solo modo claro, solo estilo) ===== */
+:root:not([data-theme="dark"]):not(.dark) {
+  --surface-gray-1: #F1F7FF;
+  --surface-gray-2: #E6F0FC;
+  --surface-gray-3: #D6E6FA;
+  --surface-gray-4: #BFD6F3;
+  --outline-gray-1: #DCE8F7;
+  --outline-gray-2: #C7DBF3;
+}
+
+/* ===== Configuración del curso: azules tenues (solo estilo) ===== */
+:root:not([data-theme="dark"]):not(.dark) {
+  /* textos secundarios con un tinte azul en lugar de gris neutro */
+}
+
+/* Placeholders en azul grisáceo */
+
+/* Campos: foco azul consistente */
+:root:not([data-theme="dark"]):not(.dark) input:focus,
+:root:not([data-theme="dark"]):not(.dark) textarea:focus,
+:root:not([data-theme="dark"]):not(.dark) select:focus {
+  border-color: #0D8CF0;
+  box-shadow: 0 0 0 3px rgba(13, 140, 240, 0.15);
+}
+
+/* Interruptores apagados en azul tenue (encendidos ya son azules) */
+:root:not([data-theme="dark"]):not(.dark) button[role="switch"][aria-checked="false"] {
+  background-color: #C9DCF4;
+}
+
+/* Línea divisoria entre columnas y bajo las pestañas */
+:root:not([data-theme="dark"]):not(.dark) .border-l,
+:root:not([data-theme="dark"]):not(.dark) .border-b {
+  border-color: #D3E3F7;
+}
+
+/* Botones secundarios (Reemplazar, etc.) con fondo azul suave */
+:root:not([data-theme="dark"]):not(.dark) button.bg-surface-gray-2 {
+  background-color: #E6F0FC;
+  color: #0F3B75;
+}
+:root:not([data-theme="dark"]):not(.dark) button.bg-surface-gray-2:hover {
+  background-color: #D6E6FA;
+}
+
+/* ===== Iconos grises -> azul (solo estilo) ===== */
+:root:not([data-theme="dark"]):not(.dark) [class*="lucide-"][class*="text-ink-gray"]:not([class*="text-ink-gray-4"]) {
+  color: #0B74D0;
+}
+
+/* ===== Botón Guardar azul (solo estilo) ===== */
+:root:not([data-theme="dark"]):not(.dark) header button[class*="bg-surface-gray-7"]:not([disabled]),
+:root:not([data-theme="dark"]):not(.dark) header button.bg-surface-gray-7:not([disabled]) {
+  background-color: #0B74D0;
+  color: #fff;
+}
+
+/* ===== Pestañas del curso (solo estilo) ===== */
+:root:not([data-theme="dark"]):not(.dark) [role="tablist"] {
+  border-bottom: 1px solid #D3E3F7;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"] {
+  border-radius: 8px 8px 0 0;
+  padding-inline: 12px;
+  transition: background-color .2s, color .2s;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"]:hover {
+  background-color: #EAF3FD;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"][data-state="active"],
+:root:not([data-theme="dark"]):not(.dark) [role="tab"][aria-selected="true"] {
+  color: #0B74D0;
+  font-weight: 600;
+  background-color: #F1F7FF;
+  border-bottom: 3px solid #0B74D0;
+}
+/* Iconos de las pestañas: azul tenue, azul fuerte en la activa */
+:root:not([data-theme="dark"]):not(.dark) [role="tab"] [class*="lucide-"] {
+  color: #5F9BD6;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"][data-state="active"] [class*="lucide-"],
+:root:not([data-theme="dark"]):not(.dark) [role="tab"][aria-selected="true"] [class*="lucide-"] {
+  color: #0B74D0;
+}
+/* Quita el recuadro negro de foco al hacer clic, deja uno azul al usar teclado */
+:root:not([data-theme="dark"]):not(.dark) [role="tab"]:focus { outline: none; box-shadow: none; }
+:root:not([data-theme="dark"]):not(.dark) [role="tab"]:focus-visible {
+  box-shadow: 0 0 0 2px rgba(11, 116, 208, .35);
+}
+
+/* ===== Franja de pestañas v2 (solo estilo) ===== */
+:root:not([data-theme="dark"]):not(.dark) [role="tablist"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3F8FF 100%);
+  border-bottom: 1px solid #CFE0F4;
+  box-shadow: 0 4px 12px rgba(11, 116, 208, 0.06);
+  padding-top: 6px;
+  gap: 4px;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"] {
+  border-radius: 10px 10px 0 0;
+  padding: 10px 14px;
+  border-bottom: 3px solid transparent;
+  transition: background-color .2s, border-color .2s;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"]:hover {
+  background-color: #E6F0FC;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"][aria-selected="true"],
+:root:not([data-theme="dark"]):not(.dark) [role="tab"][data-state="active"] {
+  background-color: #E6F0FC;
+  border-bottom: 3px solid #0B74D0;
+  font-weight: 600;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"] [class*="lucide-"] {
+  color: #6FA6DC;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"][aria-selected="true"] [class*="lucide-"],
+:root:not([data-theme="dark"]):not(.dark) [role="tab"][data-state="active"] [class*="lucide-"] {
+  color: #0B74D0;
+}
+:root:not([data-theme="dark"]):not(.dark) [role="tab"]:focus { outline: none; box-shadow: none; }
+:root:not([data-theme="dark"]):not(.dark) [role="tab"]:focus-visible {
+  box-shadow: 0 0 0 2px rgba(11, 116, 208, .35);
+}
+
+/* ===== Tarjetas de cursos v2 (solo estilo) ===== */
+:root:not([data-theme="dark"]):not(.dark) .course-card {
+  --cc-blue: #0B74D0;
+  --cc-blue-line: #CFE0F4;
+  border: 1px solid var(--cc-blue-line);
+  border-top: 4px solid var(--cc-blue);
+  box-shadow: 0 6px 18px rgb(15 59 117 / 8%);
+}
+:root:not([data-theme="dark"]):not(.dark) .course-card:hover {
+  border-color: #9CC4EE;
+  border-top-color: var(--cc-blue);
+  box-shadow: 0 18px 40px rgb(11 116 208 / 18%);
+}
+/* Insignia de categoría */
+:root:not([data-theme="dark"]):not(.dark) .course-card__category {
+  border-color: var(--cc-blue-line);
+  box-shadow: 0 2px 8px rgb(11 116 208 / 15%);
+}
+/* Franja de estadísticas con fondo azul tenue */
+:root:not([data-theme="dark"]):not(.dark) .course-card__stats {
+  background: #F3F8FF;
+  border-radius: 10px;
+  padding: 0.35rem 0.7rem;
+}
+/* Iconos en azul (los textos no cambian) */
+:root:not([data-theme="dark"]):not(.dark) .course-card__stat [class*="lucide-"] {
+  color: var(--cc-blue);
+}
+/* Separador del pie */
+:root:not([data-theme="dark"]):not(.dark) .course-card__footer {
+  border-top-color: #D3E3F7;
+}
+
+/* === CCOMUNES COURSE & EDITOR STYLES === */
+/* Botones principales y solid en verde bosque institucional */
+button[class*="bg-surface-gray-7"],
+button[class*="bg-ink-gray-9"],
+.bg-blue-500,
+.bg-blue-600 {
+    background-color: #116728 !important;
+    border-color: #116728 !important;
+    color: #ffffff !important;
+}
+button[class*="bg-surface-gray-7"]:hover,
+button[class*="bg-ink-gray-9"]:hover,
+.bg-blue-500:hover,
+.bg-blue-600:hover {
+    background-color: #0d5220 !important;
+}
+
+/* Pestañas del editor docente y administrador */
+[role="tab"][aria-selected="true"],
+.border-b-2.border-outline-gray-9,
+.border-b-2.border-ink-gray-9 {
+    border-color: #116728 !important;
+    color: #116728 !important;
+    font-weight: 700 !important;
+}
+
+/* Menú de bloques del editor docente (+): tarjetas claras y amigables */
+.ce-popover__container,
+.ce-toolbox {
+    border-radius: 14px !important;
+    border: 1px solid #dfd5c7 !important;
+    box-shadow: 0 12px 30px rgba(17, 103, 40, 0.12) !important;
+    padding: 6px !important;
+    min-width: 270px !important;
+}
+.ce-popover-item {
+    border-radius: 9px !important;
+    padding: 7px 10px !important;
+    transition: background-color 0.15s ease !important;
+}
+.ce-popover-item:hover,
+.ce-popover-item--focused {
+    background-color: #eef6f0 !important;
+    color: #116728 !important;
+}
+.ce-popover-item__icon {
+    background-color: #f7f2eb !important;
+    color: #116728 !important;
+    border: 1px solid #e6dfd5 !important;
+    border-radius: 8px !important;
+}
+.ce-toolbar__plus {
+    background-color: #eef6f0 !important;
+    color: #116728 !important;
+    border: 1px solid #c6dfd0 !important;
+    border-radius: 8px !important;
+}
+.ce-toolbar__plus:hover {
+    background-color: #116728 !important;
+    color: #ffffff !important;
+}
+
+/* Encabezado de lección y tarjetas */
+h1.text-4xl-semibold,
+h1.text-3xl-semibold {
+    font-family: 'Baloo Bhai 2', sans-serif !important;
+    color: #116728 !important;
+}
+
+/* === CCOMUNES LESSON EDITOR BUTTONS & CARDS === */
+.ccomunes-block-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 9px;
+    border: 1px solid #d5cfc5;
+    background-color: #ffffff;
+    color: #1f2937;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+.ccomunes-block-btn:hover {
+    background-color: #116728;
+    border-color: #116728;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(17, 103, 40, 0.16);
+}
+.ccomunes-lesson-editor .codex-editor__redactor {
+    padding-bottom: 80px !important;
+}

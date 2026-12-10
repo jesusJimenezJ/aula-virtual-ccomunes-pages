@@ -1,0 +1,109 @@
+<template>
+	<PageHeader v-if="!fromLesson" :breadcrumbs="breadcrumbs" />
+	<div class="overflow-hidden h-[calc(100vh-3.2rem)]">
+		<Assignment
+			:key="`${assignmentID}-${submissionName}`"
+			:assignmentID="assignmentID"
+			:submissionName="submissionName"
+			:showTitle="!fromLesson"
+		/>
+	
+    <div class="mt-4 rounded-lg border border-amber-200 bg-amber-50/60 p-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs text-gray-700">
+        <strong>¿Tienes observaciones sobre tu calificación?</strong> Puedes solicitar recalificación y adjuntar evidencias.
+      </div>
+      <a
+        href="/lms/user/Administrator/certificates#revision-evaluacion"
+        @click.prevent="$router.push({ name: 'ProfileCertificates', params: { username: $session?.user || 'Administrator' } })"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-800"
+      >
+        📝 Solicitar revisión de nota
+      </a>
+    </div>
+
+</div>
+</template>
+<script setup lang="ts">
+import { createResource, usePageMeta } from 'frappe-ui'
+import PageHeader from '@/components/Layouts/pages/PageHeader.vue'
+import { computed, inject, onMounted, ref } from 'vue'
+import { sessionStore } from '../stores/session'
+import Assignment from '@/components/Assignment.vue'
+import { provideStudentView } from '@/composables/useStudentView'
+import type { UserResource } from '@/composables/useStudentView'
+
+const user = inject<UserResource>('$user')!
+const fromLesson = ref(false)
+const { brand } = sessionStore()
+
+// Old lesson-iframe links carry Student View in the URL. Honoured so a moderator
+// on such a link never sees the Grading panel for their own submission.
+const studentView = ref(
+	new URLSearchParams(window.location.search).get('studentView') === '1'
+)
+provideStudentView(user, () => studentView.value)
+
+const props = withDefaults(
+	defineProps<{
+		assignmentID: string
+		submissionName?: string
+	}>(),
+	{ submissionName: 'new' }
+)
+
+const title = createResource<{ title: string }>({
+	url: 'frappe.client.get_value',
+	params: {
+		doctype: 'LMS Assignment',
+		fieldname: 'title',
+		filters: {
+			name: props.assignmentID,
+		},
+	},
+	auto: true,
+})
+
+onMounted(() => {
+	if (!user.data) {
+		window.location.href = '/login'
+	}
+
+	if (new URLSearchParams(window.location.search).get('fromLesson')) {
+		fromLesson.value = true
+	}
+})
+
+const assignmentTitle = computed<string>(
+	() => title.data?.title || __('Assignment')
+)
+
+const breadcrumbs = computed(() => {
+	const crumbs = [
+		{
+			label: __('Assignments'),
+			route: { name: 'Assignments' },
+		},
+		{
+			label: __('Submissions'),
+			route: { name: 'AssignmentSubmissions' },
+		},
+		{
+			label: assignmentTitle.value,
+			route: {
+				name: 'AssignmentSubmission',
+				params: {
+					assignmentID: props.assignmentID,
+				},
+			},
+		},
+	]
+	return crumbs
+})
+
+usePageMeta(() => {
+	return {
+		title: assignmentTitle.value,
+		icon: brand.favicon,
+	}
+})
+</script>

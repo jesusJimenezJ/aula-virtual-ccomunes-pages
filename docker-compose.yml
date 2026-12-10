@@ -1,0 +1,5 @@
+name: ccomunes-dev
+
+include:
+  - path: docker/docker-compose.yml
+    env_file: .env
