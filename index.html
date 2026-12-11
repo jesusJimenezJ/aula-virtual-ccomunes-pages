@@ -46,7 +46,180 @@
       .foot a { color: var(--cc-green); font-weight: 600; text-decoration: none; }
       @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
     </style>
-  </head>
+  <style id="ccomunes-lms-cards">
+  .lms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .lms-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .lms-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.10);
+    border-color: #CBD5E1;
+  }
+  .lms-cover {
+    position: relative;
+    height: 158px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #EAE4D7 0%, #D9D2C2 100%);
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .lms-cover.cover-green {
+    background: linear-gradient(135deg, #E8F3EA 0%, #D1E7D5 100%);
+  }
+  .lms-cover.cover-dark {
+    background: linear-gradient(135deg, #1E3A2F 0%, #142820 100%);
+    color: #FFFFFF;
+  }
+  .lms-cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lms-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 0.74rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+  .lms-code-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #1B5E20;
+  }
+  .lms-cover-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.28;
+    color: #16302B;
+    max-width: 92%;
+  }
+  .lms-cover.cover-dark .lms-cover-title {
+    color: #F8FAFC;
+  }
+  .lms-cover-brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #475569;
+  }
+  .lms-cover.cover-dark .lms-cover-brand {
+    color: #CBD5E1;
+  }
+  .lms-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .lms-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 14px;
+  }
+  .lms-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .lms-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+  .lms-desc {
+    font-size: 0.87rem;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0 0 18px;
+    flex: 1;
+  }
+  .lms-footer {
+    border-top: 1px solid #E2E8F0;
+    padding-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lms-docente {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .lms-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1B5E20;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .lms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    background: #1B5E20;
+    color: #FFFFFF !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background 0.18s ease;
+  }
+  .lms-btn:hover {
+    background: #144718;
+  }
+</style>
+</head>
   <body>
     <header>
       <div class="container nav">
@@ -87,82 +260,217 @@
       <div class="container">
         <h2>Programas Formativos en el Aula Virtual</h2>
         <div class="grid">
-                    <article class="card">
-            <div class="meta"><span>PROG-01 · Programa Insignia 2027</span><span>Verano 2027</span></div>
-            <h3>Escuela de Verano de Psicología Social Comunitaria</h3>
-            <p>Espacio intensivo de encuentro e intercambio teórico-metodológico en Psicología Social Comunitaria, Investigación-Acción Participativa (IAP) y experiencias territoriales.</p>
-            <div class="specs">
-              <div><strong>Duración:</strong> 40 horas académicas · Intensivo</div>
-              <div><strong>Modalidad:</strong> Virtual Sincrónica + Campus LMS</div>
+                            <div class="lms-grid">
+          <!-- PROG-01 -->
+          <article class="lms-card">
+            <div class="lms-cover cover-dark">
+              <div class="lms-cover-top">
+                <span class="lms-pill">Programa Insignia 2027</span>
+                <span class="lms-code-tag">PROG-01</span>
+              </div>
+              <div class="lms-cover-title">Escuela de Verano de Psicología Social Comunitaria</div>
+              <div class="lms-cover-brand">
+                <span>Inicio: Verano 2027</span>
+                <span>CCOMUNES · 10 Años</span>
+              </div>
             </div>
-            <a href="#matricula" class="btn-primary" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Escuela de Verano de Psicología Social Comunitaria'">Preinscribirme ↗</a>
+            <div class="lms-body">
+              <div class="lms-meta-bar">
+                <span class="lms-meta-item">📖 40 horas académicas</span>
+                <span class="lms-meta-item">🌐 Virtual Sincrónica</span>
+              </div>
+              <h3 class="lms-title">Escuela de Verano de Psicología Social Comunitaria</h3>
+              <p class="lms-desc">Espacio intensivo de encuentro e intercambio teórico-metodológico en Psicología Social Comunitaria, Investigación-Acción Participativa (IAP) y experiencias territoriales.</p>
+              <div class="lms-footer">
+                <div class="lms-docente">
+                  <span class="lms-avatar">CC</span>
+                  <span>Equipo Docente CCOMUNES</span>
+                </div>
+                <a href="#matricula" class="lms-btn" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Escuela de Verano de Psicología Social Comunitaria'">Preinscribirme ↗</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="meta"><span>PROG-02 · Curso Especializado</span><span>Cohorte 2027</span></div>
-            <h3>Curso de Metodologías y Técnicas Participativas en Psicología Social Comunitaria</h3>
-            <p>Diseño y aplicación de herramientas participativas, cartografía social, diagnósticos comunitarios y facilitación grupal para el trabajo territorial.</p>
-            <div class="specs">
-              <div><strong>Duración:</strong> 32 horas académicas · 6 semanas</div>
-              <div><strong>Modalidad:</strong> Virtual en Vivo + Talleres Aplicados</div>
+          <!-- PROG-02 -->
+          <article class="lms-card">
+            <div class="lms-cover cover-green">
+              <div class="lms-cover-top">
+                <span class="lms-pill">Metodologías IAP</span>
+                <span class="lms-code-tag">PROG-02</span>
+              </div>
+              <div class="lms-cover-title">Metodologías y Técnicas Participativas en PSC</div>
+              <div class="lms-cover-brand">
+                <span>Cohorte 2027 · 6 semanas</span>
+                <span>CCOMUNES</span>
+              </div>
             </div>
-            <a href="#matricula" class="btn-primary" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso de Metodologías y Técnicas Participativas en Psicología Social Comunitaria'">Preinscribirme ↗</a>
+            <div class="lms-body">
+              <div class="lms-meta-bar">
+                <span class="lms-meta-item">📖 32 horas académicas</span>
+                <span class="lms-meta-item">🛠️ Talleres Aplicados</span>
+              </div>
+              <h3 class="lms-title">Curso de Metodologías y Técnicas Participativas en Psicología Social Comunitaria</h3>
+              <p class="lms-desc">Diseño y aplicación de herramientas participativas, cartografía social, diagnósticos comunitarios y facilitación grupal para el trabajo territorial.</p>
+              <div class="lms-footer">
+                <div class="lms-docente">
+                  <span class="lms-avatar">BB</span>
+                  <span>Benjamín Bazán y Equipo</span>
+                </div>
+                <a href="#matricula" class="lms-btn" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso de Metodologías y Técnicas Participativas en Psicología Social Comunitaria'">Preinscribirme ↗</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="meta"><span>PROG-03 · Taller Metodológico</span><span>Cohorte 2027</span></div>
-            <h3>Curso de Fotovoz y Técnicas Audiovisuales en Psicología Social Comunitaria</h3>
-            <p>Laboratorio práctico sobre metodologías visuales participativas, fotovoz, narrativa comunitaria y registro ético de memorias colectivas.</p>
-            <div class="specs">
-              <div><strong>Duración:</strong> 24 horas académicas · 4 semanas</div>
-              <div><strong>Modalidad:</strong> Taller Virtual Práctico</div>
+          <!-- PROG-03 -->
+          <article class="lms-card">
+            <div class="lms-cover">
+              <div class="lms-cover-top">
+                <span class="lms-pill">Taller Metodológico</span>
+                <span class="lms-code-tag">PROG-03</span>
+              </div>
+              <div class="lms-cover-title">Fotovoz y Técnicas Audiovisuales Comunitarias</div>
+              <div class="lms-cover-brand">
+                <span>Cohorte 2027 · 4 semanas</span>
+                <span>CCOMUNES</span>
+              </div>
             </div>
-            <a href="#matricula" class="btn-primary" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso de Fotovoz y Técnicas Audiovisuales en Psicología Social Comunitaria'">Preinscribirme ↗</a>
+            <div class="lms-body">
+              <div class="lms-meta-bar">
+                <span class="lms-meta-item">📖 24 horas académicas</span>
+                <span class="lms-meta-item">📷 Laboratorio Visual</span>
+              </div>
+              <h3 class="lms-title">Curso de Fotovoz y Técnicas Audiovisuales en Psicología Social Comunitaria</h3>
+              <p class="lms-desc">Laboratorio práctico sobre metodologías visuales participativas, fotovoz, narrativa comunitaria y registro ético de memorias colectivas.</p>
+              <div class="lms-footer">
+                <div class="lms-docente">
+                  <span class="lms-avatar">CC</span>
+                  <span>Comisión Investigación</span>
+                </div>
+                <a href="#matricula" class="lms-btn" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso de Fotovoz y Técnicas Audiovisuales en Psicología Social Comunitaria'">Preinscribirme ↗</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="meta"><span>PROG-04 · Curso Especializado</span><span>Cohorte 2027</span></div>
-            <h3>Curso Especializado en Salud Mental Comunitaria</h3>
-            <p>Abordaje sociocultural y territorial de la salud mental comunitaria, redes de cuidado colectivo y análisis de políticas públicas nacionales (CEPLAN).</p>
-            <div class="specs">
-              <div><strong>Duración:</strong> 36 horas académicas · 6 semanas</div>
-              <div><strong>Modalidad:</strong> Virtual Sincrónica + Campus LMS</div>
+          <!-- PROG-04 -->
+          <article class="lms-card">
+            <div class="lms-cover cover-green">
+              <div class="lms-cover-top">
+                <span class="lms-pill">Salud Mental</span>
+                <span class="lms-code-tag">PROG-04</span>
+              </div>
+              <div class="lms-cover-title">Curso Especializado en Salud Mental Comunitaria</div>
+              <div class="lms-cover-brand">
+                <span>Cohorte 2027 · 6 semanas</span>
+                <span>CCOMUNES</span>
+              </div>
             </div>
-            <a href="#matricula" class="btn-primary" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso Especializado en Salud Mental Comunitaria'">Preinscribirme ↗</a>
+            <div class="lms-body">
+              <div class="lms-meta-bar">
+                <span class="lms-meta-item">📖 36 horas académicas</span>
+                <span class="lms-meta-item">🏥 Enfoque Territorial</span>
+              </div>
+              <h3 class="lms-title">Curso Especializado en Salud Mental Comunitaria</h3>
+              <p class="lms-desc">Abordaje sociocultural y territorial de la salud mental comunitaria, redes de cuidado colectivo y análisis de políticas públicas nacionales (CEPLAN).</p>
+              <div class="lms-footer">
+                <div class="lms-docente">
+                  <span class="lms-avatar">IE</span>
+                  <span>Isaac Estrada y Equipo</span>
+                </div>
+                <a href="#matricula" class="lms-btn" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso Especializado en Salud Mental Comunitaria'">Preinscribirme ↗</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="meta"><span>PROG-05 · Formación Base</span><span>Cohorte 2027</span></div>
-            <h3>Curso de Psicología Social</h3>
-            <p>Fundamentos teóricos, históricos y epistemológicos de la Psicología Social latinoamericana, procesos grupales, poder, subjetividad y cambio social.</p>
-            <div class="specs">
-              <div><strong>Duración:</strong> 30 horas académicas · 6 semanas</div>
-              <div><strong>Modalidad:</strong> Virtual Sincrónica + Lecturas Guiadas</div>
+          <!-- PROG-05 -->
+          <article class="lms-card">
+            <div class="lms-cover">
+              <div class="lms-cover-top">
+                <span class="lms-pill">Teoría Social</span>
+                <span class="lms-code-tag">PROG-05</span>
+              </div>
+              <div class="lms-cover-title">Curso de Psicología Social</div>
+              <div class="lms-cover-brand">
+                <span>Cohorte 2027 · 6 semanas</span>
+                <span>CCOMUNES</span>
+              </div>
             </div>
-            <a href="#matricula" class="btn-primary" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso de Psicología Social'">Preinscribirme ↗</a>
+            <div class="lms-body">
+              <div class="lms-meta-bar">
+                <span class="lms-meta-item">📖 30 horas académicas</span>
+                <span class="lms-meta-item">📚 Lecturas Guiadas</span>
+              </div>
+              <h3 class="lms-title">Curso de Psicología Social</h3>
+              <p class="lms-desc">Fundamentos teóricos, históricos y epistemológicos de la Psicología Social latinoamericana, procesos grupales, poder, subjetividad y cambio social.</p>
+              <div class="lms-footer">
+                <div class="lms-docente">
+                  <span class="lms-avatar">JD</span>
+                  <span>Jesús Jiménez y Diva Castillo</span>
+                </div>
+                <a href="#matricula" class="lms-btn" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso de Psicología Social'">Preinscribirme ↗</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="meta"><span>PROG-06 · Evento Internacional 2027</span><span>Edición 2027</span></div>
-            <h3>Congreso Internacional de Psicología Social Crítica y Psicología Social Comunitaria</h3>
-            <p>Encuentro internacional de investigadores, colectivos y experiencias comunitarias para debatir perspectivas críticas y praxis transformadora en América Latina.</p>
-            <div class="specs">
-              <div><strong>Duración:</strong> Jornadas Internacionales · Ponencias y Mesas</div>
-              <div><strong>Modalidad:</strong> Modalidad Híbrida / Virtual Internacional</div>
+          <!-- PROG-06 -->
+          <article class="lms-card">
+            <div class="lms-cover cover-dark">
+              <div class="lms-cover-top">
+                <span class="lms-pill">Evento Internacional 2027</span>
+                <span class="lms-code-tag">PROG-06</span>
+              </div>
+              <div class="lms-cover-title">Congreso Internacional de Psicología Social Crítica y Comunitaria</div>
+              <div class="lms-cover-brand">
+                <span>Edición 2027</span>
+                <span>CCOMUNES · Red Latinoamericana</span>
+              </div>
             </div>
-            <a href="#matricula" class="btn-primary" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Congreso Internacional de Psicología Social Crítica y Psicología Social Comunitaria'">Preinscribirme ↗</a>
+            <div class="lms-body">
+              <div class="lms-meta-bar">
+                <span class="lms-meta-item">🌎 Ponencias y Mesas</span>
+                <span class="lms-meta-item">🏛️ Modalidad Híbrida</span>
+              </div>
+              <h3 class="lms-title">Congreso Internacional de Psicología Social Crítica y Psicología Social Comunitaria</h3>
+              <p class="lms-desc">Encuentro internacional de investigadores, colectivos y experiencias comunitarias para debatir perspectivas críticas y praxis transformadora en América Latina.</p>
+              <div class="lms-footer">
+                <div class="lms-docente">
+                  <span class="lms-avatar">CI</span>
+                  <span>Comité Académico Internacional</span>
+                </div>
+                <a href="#matricula" class="lms-btn" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Congreso Internacional de Psicología Social Crítica y Psicología Social Comunitaria'">Preinscribirme ↗</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card">
-            <div class="meta"><span>PROG-07 · Curso Especializado</span><span>Cohorte 2027</span></div>
-            <h3>Curso de Metodologías Feministas en Psicología Social Comunitaria</h3>
-            <p>Enfoques epistemológicos y metodológicos feministas aplicados al trabajo comunitario, cuidados colectivos, interseccionalidad y autoorganización de mujeres.</p>
-            <div class="specs">
-              <div><strong>Duración:</strong> 30 horas académicas · 6 semanas</div>
-              <div><strong>Modalidad:</strong> Virtual Sincrónica + Campus LMS</div>
+          <!-- PROG-07 -->
+          <article class="lms-card">
+            <div class="lms-cover cover-green">
+              <div class="lms-cover-top">
+                <span class="lms-pill">Enfoque Feminista</span>
+                <span class="lms-code-tag">PROG-07</span>
+              </div>
+              <div class="lms-cover-title">Metodologías Feministas en Psicología Social Comunitaria</div>
+              <div class="lms-cover-brand">
+                <span>Cohorte 2027 · 6 semanas</span>
+                <span>CCOMUNES</span>
+              </div>
             </div>
-            <a href="#matricula" class="btn-primary" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso de Metodologías Feministas en Psicología Social Comunitaria'">Preinscribirme ↗</a>
+            <div class="lms-body">
+              <div class="lms-meta-bar">
+                <span class="lms-meta-item">📖 30 horas académicas</span>
+                <span class="lms-meta-item">🤝 Cuidados Colectivos</span>
+              </div>
+              <h3 class="lms-title">Curso de Metodologías Feministas en Psicología Social Comunitaria</h3>
+              <p class="lms-desc">Enfoques epistemológicos y metodológicos feministas aplicados al trabajo comunitario, cuidados colectivos, interseccionalidad y autoorganización de mujeres.</p>
+              <div class="lms-footer">
+                <div class="lms-docente">
+                  <span class="lms-avatar">DC</span>
+                  <span>Diva Castillo y Equipo</span>
+                </div>
+                <a href="#matricula" class="lms-btn" onclick="if(document.getElementById('programa'))document.getElementById('programa').value='Curso de Metodologías Feministas en Psicología Social Comunitaria'">Preinscribirme ↗</a>
+              </div>
+            </div>
           </article>
+        </div>
         </div>
       </div>
     </section>
@@ -175,4 +483,5 @@
     </footer>
   </body>
 </html>
+
 
